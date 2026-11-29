@@ -13,4 +13,8 @@ public class DuplicateValueException extends RuntimeException {
         super(message);
         this.field = field;
     }
+
+	public String getField() {
+		return field;
+	}
 }

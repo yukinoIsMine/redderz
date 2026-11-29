@@ -14,7 +14,11 @@ import lombok.RequiredArgsConstructor;
 @Transactional(readOnly = true)
 public class CategoryService {
 
-    private final CategoryRepository categoryRepository = null;
+	private final CategoryRepository categoryRepository;
+	
+	public CategoryService(CategoryRepository categoryRepository) {
+		this.categoryRepository = categoryRepository;
+	}
 
     public List<Category> findAll() {
         return categoryRepository.findAllByOrderByNameAsc();

@@ -14,8 +14,15 @@ import lombok.RequiredArgsConstructor;
 @Transactional(readOnly = true)
 public class ProductService {
 
-    private final ProductRepository productRepository = null;
-    private final CategoryRepository categoryRepository = null;
+	private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    
+
+    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+		this.productRepository = productRepository;
+		this.categoryRepository = categoryRepository;
+	}
+
 
     // ---------- Shop (customers) ----------
 
