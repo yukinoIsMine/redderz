@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import lombok.RequiredArgsConstructor;
 
@@ -43,6 +44,7 @@ public class ProductController {
         model.addAttribute("categories", categoryService.findAll());
         model.addAttribute("q", q);
         model.addAttribute("categoryId", categoryId);
+        model.addAttribute("pageUrl", buildPageUrl(q, categoryId));
         return "product/list";
     }
 
@@ -50,5 +52,17 @@ public class ProductController {
     public String detail(@PathVariable Long id, Model model) {
         model.addAttribute("product", productService.getActiveProduct(id));
         return "product/detail";
+    }
+
+    /** The shop URL with the current filters, for the page links. Example: /products?q=shirt&categoryId=2 */
+    private static String buildPageUrl(String q, Long categoryId) {
+        UriComponentsBuilder url = UriComponentsBuilder.fromPath("/products");
+        if (!q.isBlank()) {
+            url.queryParam("q", q.trim());
+        }
+        if (categoryId != null) {
+            url.queryParam("categoryId", categoryId);
+        }
+        return url.build().encode().toUriString();
     }
 }

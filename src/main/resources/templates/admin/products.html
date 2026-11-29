@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Admin: Products</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Products</h1>
+        <a th:href="@{/admin/products/new}" class="btn btn-primary">Add product</a>
+    </div>
+
+    <p th:if="${products.empty}" class="text-muted">
+        No products yet. <a th:href="@{/admin/products/new}">Add the first one.</a>
+    </p>
+
+    <div th:unless="${products.empty}" class="table-responsive">
+        <table class="table table-hover align-middle bg-white border">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Stock</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${products.content}" th:classappend="${!p.active} ? 'table-secondary'">
+                <td th:text="${p.name}">Name</td>
+                <td th:text="${p.category.name}">Category</td>
+                <td class="text-end text-nowrap"
+                    th:text="${#numbers.formatDecimal(p.price, 1, 'COMMA', 0, 'POINT')} + ' MMK'">25,000 MMK</td>
+                <td class="text-end" th:text="${p.stock}">0</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${p.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                          th:text="${p.active} ? 'Visible' : 'Hidden'">Visible</span>
+                </td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/admin/products/{id}/edit(id=${p.id})}"
+                       class="btn btn-sm btn-outline-primary">Edit</a>
+
+                    <!-- Hide and Show change data, so they are POST forms, not links -->
+                    <form th:if="${p.active}" th:action="@{/admin/products/{id}/hide(id=${p.id})}"
+                          method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Hide</button>
+                    </form>
+                    <form th:unless="${p.active}" th:action="@{/admin/products/{id}/show(id=${p.id})}"
+                          method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-success">Show</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav th:replace="~{fragments/pagination :: pagination(${products}, '/admin/products')}"></nav>
+</div>
+</body>
+</html>

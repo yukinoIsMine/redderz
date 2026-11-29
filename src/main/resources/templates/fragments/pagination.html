@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  page    = a Spring Data Page
+  baseUrl = the URL without ?page=, for example /products?q=shirt
+-->
+<nav th:fragment="pagination(page, baseUrl)"
+     th:if="${page.totalPages > 1}"
+     class="mt-4" aria-label="Pages">
+    <ul class="pagination justify-content-center">
+
+        <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+            <span th:if="${page.first}" class="page-link">Previous</span>
+            <a th:unless="${page.first}" class="page-link"
+               th:href="@{${baseUrl}(page=${page.number - 1})}">Previous</a>
+        </li>
+
+        <li class="page-item"
+            th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+            th:classappend="${i == page.number} ? 'active'">
+            <a class="page-link" th:href="@{${baseUrl}(page=${i})}" th:text="${i + 1}">1</a>
+        </li>
+
+        <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+            <span th:if="${page.last}" class="page-link">Next</span>
+            <a th:unless="${page.last}" class="page-link"
+               th:href="@{${baseUrl}(page=${page.number + 1})}">Next</a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

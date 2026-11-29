@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title th:text="${product.name}">Product</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/products}">Shop</a></li>
+            <li class="breadcrumb-item">
+                <a th:href="@{/products(categoryId=${product.category.id})}"
+                   th:text="${product.category.name}">Category</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${product.name}">Product</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <img th:if="${product.imageUrl}" th:src="${product.imageUrl}" th:alt="${product.name}"
+                 class="img-fluid rounded border bg-white">
+            <div th:unless="${product.imageUrl}"
+                 class="bg-secondary-subtle rounded py-5 text-center text-muted">No image</div>
+        </div>
+
+        <div class="col-md-7">
+            <h1 class="h3" th:text="${product.name}">Product name</h1>
+            <p class="fs-4 fw-bold"
+               th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')} + ' MMK'">25,000 MMK</p>
+            <p th:classappend="${product.stock > 0} ? 'text-success' : 'text-danger'"
+               th:text="${product.stock > 0} ? ${product.stock} + ' in stock' : 'Out of stock'">In stock</p>
+            <p th:if="${product.description}" class="text-pre-line"
+               th:text="${product.description}">Description</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

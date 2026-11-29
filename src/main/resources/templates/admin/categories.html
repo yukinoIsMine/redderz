@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Admin: Categories</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <h1 class="h3 mb-3">Categories</h1>
+            <p th:if="${categories.empty}" class="text-muted">No categories yet. Add one with the form.</p>
+            <table th:unless="${categories.empty}" class="table bg-white border">
+                <thead>
+                <tr><th>Name</th><th>Slug</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${categories}">
+                    <td th:text="${c.name}">Name</td>
+                    <td><code th:text="${c.slug}">slug</code></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Add category</h2>
+                    <form th:action="@{/admin/categories}" th:object="${form}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" th:field="*{name}" class="form-control"
+                                   th:errorclass="is-invalid" maxlength="100">
+                            <div class="invalid-feedback" th:errors="*{name}">Error</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="slug" class="form-label">Slug</label>
+                            <input type="text" th:field="*{slug}" class="form-control"
+                                   th:errorclass="is-invalid" maxlength="120" placeholder="mens-shirts">
+                            <div class="invalid-feedback" th:errors="*{slug}">Error</div>
+                            <div class="form-text">Used in web addresses. Lowercase English letters, numbers and dashes.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save category</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

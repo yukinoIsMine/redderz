@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title th:text="${productId == null} ? 'Add product' : 'Edit product'">Product</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <h1 class="h3 mb-4" th:text="${productId == null} ? 'Add product' : 'Edit product'">Add product</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <!-- novalidate turns off the browser's own checks, so you can see the server's checks work -->
+            <form th:action="${productId == null} ? @{/admin/products} : @{/admin/products/{id}(id=${productId})}"
+                  th:object="${form}" method="post" novalidate>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" th:field="*{name}" class="form-control"
+                           th:errorclass="is-invalid" maxlength="200">
+                    <div class="invalid-feedback" th:errors="*{name}">Error</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="categoryId" class="form-label">Category</label>
+                    <select th:field="*{categoryId}" class="form-select" th:errorclass="is-invalid">
+                        <option value="">Choose a category</option>
+                        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Category</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{categoryId}">Error</div>
+                    <div class="form-text" th:if="${categories.empty}">
+                        No categories yet. <a th:href="@{/admin/categories}">Add one first.</a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <div class="input-group has-validation">
+                            <input type="number" step="0.01" min="0" th:field="*{price}"
+                                   class="form-control" th:errorclass="is-invalid">
+                            <span class="input-group-text">MMK</span>
+                            <div class="invalid-feedback" th:errors="*{price}">Error</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="stock" class="form-label">Stock</label>
+                        <input type="number" step="1" min="0" th:field="*{stock}"
+                               class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{stock}">Error</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="imageUrl" class="form-label">Image link <span class="text-muted">(optional)</span></label>
+                    <input type="url" th:field="*{imageUrl}" class="form-control"
+                           th:errorclass="is-invalid" placeholder="https://..." maxlength="500">
+                    <div class="invalid-feedback" th:errors="*{imageUrl}">Error</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="description" class="form-label">Description <span class="text-muted">(optional)</span></label>
+                    <textarea th:field="*{description}" rows="5" class="form-control"
+                              th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:errors="*{description}">Error</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save product</button>
+                <a th:href="@{/admin/products}" class="btn btn-link">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
