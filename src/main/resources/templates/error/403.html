@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Access denied</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="text-center py-5">
+        <h1 class="display-6">Access denied</h1>
+        <p class="lead">You don't have permission to do this.</p>
+        <a th:href="@{/products}" class="btn btn-primary">Back to the shop</a>
+    </div>
+</section>
+</body>
+</html>
