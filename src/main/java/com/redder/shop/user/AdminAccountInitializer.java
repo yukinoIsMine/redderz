@@ -10,13 +10,10 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Creates the first admin account on startup, but only when the shop has no admin yet.
  * The email and password come from the ADMIN_EMAIL and ADMIN_PASSWORD environment variables.
  */
-@Slf4j
 @Component
 public class AdminAccountInitializer implements ApplicationRunner {
 	
